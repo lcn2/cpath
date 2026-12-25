@@ -86,7 +86,7 @@
 	    (path) = NULL; \
 	} \
 	if ((array) != NULL) { \
-	    dyn_array_free(array); \
+	    dyn_array_destroy(&array); \
 	    (array) = NULL; \
 	} \
     }
@@ -1223,7 +1223,7 @@ canon_path(char const *orig_path,
 	    free(path);
 	    path = NULL;
 	}
-	dyn_array_free(array);
+	dyn_array_destroy(&array);
 	array = NULL;
 
 	/*
@@ -1338,7 +1338,7 @@ canon_path(char const *orig_path,
      * free stack storage
      */
     if (array != NULL) {
-	dyn_array_free(array);
+	dyn_array_destroy(&array);
 	array = NULL;
     }
 
